@@ -1,3 +1,4 @@
 minigrep
 *.o
 a.out
+main
