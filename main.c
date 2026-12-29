@@ -20,8 +20,8 @@ int main(int argc, char *argv[]) {
     return 1;
   }
 
-  int kapacitet = 1024;
-  char *content = malloc(kapacitet * sizeof(char));
+  int capacity = 1024;
+  char *content = malloc(capacity * sizeof(char));
   if (content == NULL) {
     perror("malloc");
     fclose(f);
@@ -29,25 +29,25 @@ int main(int argc, char *argv[]) {
   }
   int lineNumber = 0;
 
-  while (fgets(content, kapacitet, f) != NULL) {
+  while (fgets(content, capacity, f) != NULL) {
     lineNumber++;
     char *result;
-    size_t duzina = strlen(content);
+    size_t length = strlen(content);
     while (strchr(content, '\n') == NULL) {
-      int novi_kapacitet = 2 * kapacitet;
-      char *pomocni_content = realloc(content, novi_kapacitet * sizeof(char));
-      if (pomocni_content == NULL) {
+      int new_capacity = 2 * capacity;
+      char *new_content = realloc(content, new_capacity * sizeof(char));
+      if (new_content == NULL) {
         perror("realloc");
         fclose(f);
         free(content);
         return 1;
       }
-      content = pomocni_content;
-      kapacitet = novi_kapacitet;
-      if (fgets(content + duzina, novi_kapacitet - duzina, f) == NULL) {
+      content = new_content;
+      capacity = new_capacity;
+      if (fgets(content + length, new_capacity - length, f) == NULL) {
         break;
       }
-      duzina = strlen(content);
+      length = strlen(content);
     }
     result = strstr(content, argv[1]);
     if (result == NULL) {
